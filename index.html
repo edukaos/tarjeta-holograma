@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Edu · Quirón 3D</title>
+  <meta name="description" content="Tarjeta holograma de Edu González — Quirón 3D: impresión 3D, sublimación y diseños digitales.">
+  <meta property="og:title" content="Edu · Quirón 3D">
+  <meta property="og:description" content="Mi tarjeta holograma. Giralo, tocalo y saluda.">
+  <meta property="og:image" content="assets/img/holograma-preview.jpg">
+  <meta name="theme-color" content="#02060c">
+  <link rel="icon" href="assets/img/logo-quiron.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="top">
+    <img class="logo" src="assets/img/logo-quiron.svg" alt="Quirón 3D">
+  </header>
+
+  <main>
+    <section class="stage" id="stage" aria-label="Figura 3D holograma de Edu. Arrastrá para girar, tocá para que salude.">
+      <canvas id="holo"></canvas>
+      <div class="loading" id="loading">
+        <div class="loading-ring"></div>
+        <p>Materializando holograma… <span id="loading-pct">0%</span></p>
+      </div>
+      <img class="fallback" id="fallback" src="assets/img/holograma-preview.jpg" alt="Edu en holograma" hidden>
+      <p class="hint" id="hint">↻ deslizá para girar · tocá para saludar</p>
+      <button class="gyro-btn" id="gyro-btn" type="button" hidden>📱 Activar movimiento del celular</button>
+    </section>
+
+    <section class="info">
+      <h1 id="nombre"></h1>
+      <p class="rubro" id="rubro"></p>
+      <nav class="botones" id="botones" aria-label="Contacto"></nav>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <img src="assets/img/logo-quiron.svg" alt="" aria-hidden="true">
+    <span>Quirón 3D · Adrogué, Buenos Aires</span>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
