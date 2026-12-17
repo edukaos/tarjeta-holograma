@@ -10,6 +10,12 @@
   <meta property="og:image" content="assets/img/holograma-preview.jpg">
   <meta name="theme-color" content="#02060c">
   <link rel="icon" href="assets/img/logo-quiron.svg">
+
+  <!-- Tipografías: Space Grotesk (títulos) + JetBrains Mono (HUD / labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="css/styles.css">
   <script type="importmap">
     {
@@ -21,33 +27,59 @@
   </script>
 </head>
 <body>
+  <!-- Marco superior mínimo -->
   <header class="top">
     <img class="logo" src="assets/img/logo-quiron.svg" alt="Quirón 3D">
+    <div class="status" aria-hidden="true">
+      <span class="dot"></span>
+      <span>ADROGUÉ · AR</span>
+    </div>
   </header>
 
-  <main>
+  <!-- Escenario único a pantalla completa (sin scroll) -->
+  <main class="hud">
     <section class="stage" id="stage" aria-label="Figura 3D holograma de Edu. Arrastrá para girar, tocá para que salude.">
+      <!-- Retícula decorativa HUD -->
+      <span class="corner tl" aria-hidden="true"></span>
+      <span class="corner tr" aria-hidden="true"></span>
+      <span class="corner bl" aria-hidden="true"></span>
+      <span class="corner br" aria-hidden="true"></span>
+
       <canvas id="holo"></canvas>
+
       <div class="loading" id="loading">
         <div class="loading-ring"></div>
         <p>Materializando holograma… <span id="loading-pct">0%</span></p>
       </div>
+
       <img class="fallback" id="fallback" src="assets/img/holograma-preview.jpg" alt="Edu en holograma" hidden>
-      <p class="hint" id="hint">↻ deslizá para girar · tocá para saludar</p>
-      <button class="gyro-btn" id="gyro-btn" type="button" hidden>📱 Activar movimiento del celular</button>
+
+      <button class="gyro-btn" id="gyro-btn" type="button" hidden title="Activar movimiento del celular">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="7" y="2" width="10" height="20" rx="2"/>
+          <path d="M12 18h.01"/>
+          <path d="M2 12c0-2.8 1.2-5.2 3-6.8"/>
+          <path d="M22 12c0-2.8-1.2-5.2-3-6.8"/>
+        </svg>
+        <span>Giro</span>
+      </button>
+
+      <!-- Botones flotantes a los costados del holograma (los inyecta ui.js) -->
+      <nav class="float-rail left" id="rail-left" aria-label="Contacto y redes"></nav>
+      <nav class="float-rail right" id="rail-right" aria-label="Tiendas y web"></nav>
+
+      <p class="hint" id="hint">↻ deslizá · tocá para saludar · zoom</p>
     </section>
 
+    <!-- Base inferior compacta: nombre, rubro y botón principal de WhatsApp -->
     <section class="info">
-      <h1 id="nombre"></h1>
-      <p class="rubro" id="rubro"></p>
-      <nav class="botones" id="botones" aria-label="Contacto"></nav>
+      <div class="identity">
+        <h1 id="nombre"></h1>
+        <p class="rubro" id="rubro"></p>
+      </div>
+      <div id="botones"></div>
     </section>
   </main>
-
-  <footer class="pie">
-    <img src="assets/img/logo-quiron.svg" alt="" aria-hidden="true">
-    <span>Quirón 3D · Adrogué, Buenos Aires</span>
-  </footer>
 
   <script type="module" src="js/main.js"></script>
 </body>
