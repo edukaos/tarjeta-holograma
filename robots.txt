@@ -1,0 +1,4 @@
+# Páginas públicas de Eduardo González · Quirón 3D
+User-agent: *
+Allow: /
+Sitemap: https://tarjeta.quiron3d.com/sitemap.xml
